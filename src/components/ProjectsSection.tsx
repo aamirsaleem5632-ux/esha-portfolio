@@ -18,6 +18,7 @@ export function ProjectsSection() {
     if (filter === "Featured") return project.featured;
     return project.category === filter;
   });
+  const displayedProjects = filter === "Featured" ? visibleProjects.slice(0, 6) : visibleProjects;
 
   return (
     <section id="projects" className="py-20 sm:py-24 border-t border-white/8">
@@ -26,11 +27,11 @@ export function ProjectsSection() {
           <div className="max-w-2xl space-y-3">
             <p className="text-xs font-mono uppercase tracking-widest text-pink-400">Projects</p>
             <h2 className="text-3xl sm:text-4xl font-bold tracking-tight text-white">
-              Verified builds, prototypes &amp; case studies.
+              Selected projects &amp; case studies.
             </h2>
             <p className="text-sm sm:text-base text-zinc-400">
-              Every featured project below is deployed and live-verified. Prototypes and planning
-              assignments are clearly separated in the Learning Lab tab.
+              Highlighting my top 6 live projects first. Use the tabs to browse all web apps or
+              Learning Lab prototypes.
             </p>
           </div>
 
@@ -62,7 +63,7 @@ export function ProjectsSection() {
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-          {visibleProjects.map((project, idx) => (
+          {displayedProjects.map((project, idx) => (
             <motion.article
               key={project.slug}
               initial={{ opacity: 0, y: 12 }}
@@ -105,7 +106,7 @@ export function ProjectsSection() {
                   <p className="text-sm text-zinc-300 leading-relaxed">{project.summary}</p>
 
                   <div className="flex flex-wrap gap-1.5">
-                    {project.stack.map((tech) => (
+                    {project.stack.slice(0, 4).map((tech) => (
                       <span
                         key={tech}
                         className="rounded-lg border border-white/8 bg-white/[0.03] px-2.5 py-1 text-[11px] font-mono text-zinc-300"
@@ -147,7 +148,7 @@ export function ProjectsSection() {
                     className="inline-flex items-center gap-1.5 text-xs font-semibold text-zinc-300 hover:text-pink-300 transition-colors"
                   >
                     <BookOpen className="w-3.5 h-3.5 text-pink-400" />
-                    <span>Case Study</span>
+                    <span>Details</span>
                   </Link>
                 </div>
               </div>

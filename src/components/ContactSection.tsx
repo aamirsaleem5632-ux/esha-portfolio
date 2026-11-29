@@ -42,41 +42,26 @@ export function ContactSection() {
   return (
     <section
       id="contact"
-      className="relative py-20 sm:py-28 border-t border-white/10 bg-[#09090d] overflow-hidden"
+      className="py-20 sm:py-24 border-t border-white/10 bg-[#09090d]"
     >
-      {/* Soft blurred glowing orange & electric blue ambient shapes */}
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute -top-24 -left-24 w-96 h-96 rounded-full bg-orange-500/12 blur-[130px]"
-      />
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute -bottom-24 -right-24 w-96 h-96 rounded-full bg-sky-500/12 blur-[130px]"
-      />
-
-      <div className="relative z-10 max-w-6xl mx-auto px-5 sm:px-8">
+      <div className="max-w-6xl mx-auto px-5 sm:px-8">
         <motion.div
-          initial={{ opacity: 0, y: 18 }}
+          initial={{ opacity: 0, y: 14 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, amount: 0.15 }}
-          transition={{ duration: 0.5 }}
-          className="rounded-3xl border border-white/10 bg-gradient-to-br from-[#12121a] via-[#0e0e14] to-[#11131c] p-7 sm:p-12 shadow-[0_24px_80px_rgba(0,0,0,0.55)] relative overflow-hidden"
+          transition={{ duration: 0.4 }}
+          className="rounded-2xl border border-white/10 bg-[#111118] p-7 sm:p-10"
         >
-          <div className="absolute inset-x-10 top-0 h-px bg-gradient-to-r from-orange-400/75 via-pink-400/55 to-sky-400/75" />
-
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
             {/* Left Column: Closing Headline, Supporting Copy & Get in Touch CTA */}
-            <div className="lg:col-span-7 space-y-6">
-              <div className="inline-flex items-center gap-2 rounded-full border border-orange-400/30 bg-orange-500/10 px-3.5 py-1.5 text-xs font-mono text-orange-300">
-                <Handshake className="w-3.5 h-3.5 text-orange-400" />
-                <span>Closing Call to Action</span>
+            <div className="lg:col-span-7 space-y-5">
+              <div className="inline-flex items-center gap-2 rounded-full border border-pink-400/25 bg-pink-500/10 px-3.5 py-1.5 text-xs font-mono text-pink-200">
+                <Handshake className="w-3.5 h-3.5 text-pink-300" />
+                <span>Connect &amp; Collaborate</span>
               </div>
 
-              <h2 className="text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight text-white leading-[1.12]">
-                Let&apos;s Build Something{" "}
-                <span className="bg-gradient-to-r from-orange-400 via-amber-300 to-sky-400 bg-clip-text text-transparent">
-                  Meaningful Together.
-                </span>
+              <h2 className="text-3xl sm:text-4xl font-bold tracking-tight text-white leading-[1.15]">
+                Let&apos;s Build Something Meaningful Together.
               </h2>
 
               <p className="text-sm sm:text-base text-zinc-300 leading-relaxed max-w-2xl">
@@ -91,19 +76,19 @@ export function ContactSection() {
                   return (
                     <li
                       key={topic.label}
-                      className="flex items-start gap-2.5 rounded-xl border border-white/8 bg-white/[0.025] px-3.5 py-2.5 text-xs sm:text-sm text-zinc-200"
+                      className="flex items-start gap-2.5 rounded-xl border border-white/8 bg-white/[0.02] px-3.5 py-2.5 text-xs sm:text-sm text-zinc-200"
                     >
-                      <Icon className="w-4 h-4 text-sky-400 shrink-0 mt-0.5" />
+                      <Icon className="w-4 h-4 text-pink-300 shrink-0 mt-0.5" />
                       <span>{topic.label}</span>
                     </li>
                   );
                 })}
               </ul>
 
-              <div className="flex flex-wrap items-center gap-3.5 pt-3">
+              <div className="flex flex-wrap items-center gap-3 pt-2">
                 <a
                   href={`mailto:${PROFILE.email}`}
-                  className="inline-flex items-center gap-2.5 rounded-xl bg-gradient-to-r from-orange-400 via-amber-400 to-orange-500 px-6 py-3.5 text-sm font-semibold text-zinc-950 shadow-[0_0_28px_rgba(251,146,60,0.35)] hover:brightness-110 hover:-translate-y-0.5 transition-all"
+                  className="inline-flex items-center gap-2 rounded-xl bg-pink-400 px-6 py-3 text-sm font-semibold text-zinc-950 hover:bg-pink-300 transition-colors"
                 >
                   <Mail className="w-4 h-4" />
                   <span>Get in Touch</span>
@@ -114,7 +99,7 @@ export function ContactSection() {
                   type="button"
                   onClick={handleCopyEmail}
                   aria-label="Copy email address to clipboard"
-                  className="inline-flex items-center gap-2 rounded-xl border border-sky-400/35 bg-sky-500/10 px-5 py-3.5 text-sm font-semibold text-sky-200 hover:bg-sky-500/20 hover:border-sky-400/60 hover:-translate-y-0.5 transition-all"
+                  className="inline-flex items-center gap-2 rounded-xl border border-white/15 bg-white/[0.03] px-5 py-3 text-sm font-semibold text-zinc-100 hover:border-pink-400/45 transition-colors"
                 >
                   {copied ? (
                     <>
@@ -123,7 +108,7 @@ export function ContactSection() {
                     </>
                   ) : (
                     <>
-                      <Copy className="w-4 h-4 text-sky-300" />
+                      <Copy className="w-4 h-4 text-pink-300" />
                       <span>Copy Email</span>
                     </>
                   )}
