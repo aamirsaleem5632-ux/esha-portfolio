@@ -1,232 +1,247 @@
 "use client";
 
-import { useState, type FormEvent } from "react";
-import { MapPin, Send, CheckCircle2, AlertCircle } from "lucide-react";
-import { GitHubIcon } from "@/components/Icons";
+import { useState } from "react";
+import { motion } from "framer-motion";
+import {
+  Mail,
+  Copy,
+  Check,
+  ArrowUpRight,
+  Globe,
+  Sparkles,
+  Bot,
+  Code2,
+  BookOpen,
+  Lightbulb,
+  Handshake,
+} from "lucide-react";
+import { GitHubIcon, VercelIcon, NetlifyIcon } from "@/components/Icons";
 import { PROFILE } from "@/data/portfolio";
 
+const COLLABORATION_TOPICS = [
+  { icon: Bot, label: "AI and AI Agent projects" },
+  { icon: Code2, label: "Web development collaborations" },
+  { icon: Sparkles, label: "Vibe Coding and AI-assisted development" },
+  { icon: BookOpen, label: "Learning and knowledge-sharing opportunities" },
+  { icon: Lightbulb, label: "Technical discussions and creative project ideas" },
+];
+
 export function ContactSection() {
-  const [name, setName] = useState("");
-  const [email, setEmail] = useState("");
-  const [subject, setSubject] = useState("");
-  const [message, setMessage] = useState("");
-  const [company, setCompany] = useState(""); // honeypot
-  const [submitting, setSubmitting] = useState(false);
-  const [status, setStatus] = useState<{ type: "success" | "error"; text: string } | null>(null);
+  const [copied, setCopied] = useState(false);
 
-  const handleSubmit = async (e: FormEvent) => {
-    e.preventDefault();
-    setStatus(null);
-
-    if (name.trim().length < 2) {
-      setStatus({ type: "error", text: "Please enter your name (at least 2 characters)." });
-      return;
-    }
-    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.trim())) {
-      setStatus({ type: "error", text: "Please enter a valid email address." });
-      return;
-    }
-    if (subject.trim().length < 2) {
-      setStatus({ type: "error", text: "Please add a short subject." });
-      return;
-    }
-    if (message.trim().length < 10) {
-      setStatus({ type: "error", text: "Please write a message of at least 10 characters." });
-      return;
-    }
-
-    setSubmitting(true);
+  const handleCopyEmail = async () => {
     try {
-      const res = await fetch("/api/contact", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ name, email, subject, message, company }),
-      });
-      const data = (await res.json()) as { ok?: boolean; message?: string; error?: string };
-
-      if (!res.ok || !data.ok) {
-        setStatus({
-          type: "error",
-          text: data.error || "Unable to submit your message right now. Please try again.",
-        });
-      } else {
-        setStatus({
-          type: "success",
-          text: data.message || "Thank you! Your message has been received.",
-        });
-        setName("");
-        setEmail("");
-        setSubject("");
-        setMessage("");
-      }
+      await navigator.clipboard.writeText(PROFILE.email);
+      setCopied(true);
+      window.setTimeout(() => setCopied(false), 2400);
     } catch {
-      setStatus({
-        type: "error",
-        text: "Network error while sending your message. Please try again.",
-      });
-    } finally {
-      setSubmitting(false);
+      setCopied(false);
     }
   };
 
   return (
-    <section id="contact" className="py-20 sm:py-24 border-t border-white/8 bg-[#0c0c12]/60">
-      <div className="max-w-6xl mx-auto px-5 sm:px-8 grid grid-cols-1 lg:grid-cols-12 gap-10">
-        <div className="lg:col-span-5 space-y-6">
-          <div className="space-y-3">
-            <p className="text-xs font-mono uppercase tracking-widest text-pink-400">Contact</p>
-            <h2 className="text-3xl sm:text-4xl font-bold tracking-tight text-white">
-              Let&apos;s connect &amp; build together.
-            </h2>
-            <p className="text-sm sm:text-base text-zinc-400 leading-relaxed">
-              Open to learning opportunities, collaborative AI-assisted projects, and feedback from
-              instructors, developers, and recruiters.
-            </p>
-          </div>
+    <section
+      id="contact"
+      className="relative py-20 sm:py-28 border-t border-white/10 bg-[#09090d] overflow-hidden"
+    >
+      {/* Soft blurred glowing orange & electric blue ambient shapes */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute -top-24 -left-24 w-96 h-96 rounded-full bg-orange-500/12 blur-[130px]"
+      />
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute -bottom-24 -right-24 w-96 h-96 rounded-full bg-sky-500/12 blur-[130px]"
+      />
 
-          <div className="space-y-3">
-            <a
-              href={PROFILE.githubUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="flex items-center gap-3.5 rounded-2xl border border-white/10 bg-[#111118] p-4 hover:border-pink-400/40 transition-colors"
+      <div className="relative z-10 max-w-6xl mx-auto px-5 sm:px-8">
+        <motion.div
+          initial={{ opacity: 0, y: 18 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, amount: 0.15 }}
+          transition={{ duration: 0.5 }}
+          className="rounded-3xl border border-white/10 bg-gradient-to-br from-[#12121a] via-[#0e0e14] to-[#11131c] p-7 sm:p-12 shadow-[0_24px_80px_rgba(0,0,0,0.55)] relative overflow-hidden"
+        >
+          <div className="absolute inset-x-10 top-0 h-px bg-gradient-to-r from-orange-400/75 via-pink-400/55 to-sky-400/75" />
+
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
+            {/* Left Column: Closing Headline, Supporting Copy & Get in Touch CTA */}
+            <div className="lg:col-span-7 space-y-6">
+              <div className="inline-flex items-center gap-2 rounded-full border border-orange-400/30 bg-orange-500/10 px-3.5 py-1.5 text-xs font-mono text-orange-300">
+                <Handshake className="w-3.5 h-3.5 text-orange-400" />
+                <span>Closing Call to Action</span>
+              </div>
+
+              <h2 className="text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight text-white leading-[1.12]">
+                Let&apos;s Build Something{" "}
+                <span className="bg-gradient-to-r from-orange-400 via-amber-300 to-sky-400 bg-clip-text text-transparent">
+                  Meaningful Together.
+                </span>
+              </h2>
+
+              <p className="text-sm sm:text-base text-zinc-300 leading-relaxed max-w-2xl">
+                I&apos;m always interested in exploring new ideas, building intelligent digital
+                experiences, learning new technologies, and connecting with people who share a
+                passion for innovation.
+              </p>
+
+              <ul className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 pt-1">
+                {COLLABORATION_TOPICS.map((topic) => {
+                  const Icon = topic.icon;
+                  return (
+                    <li
+                      key={topic.label}
+                      className="flex items-start gap-2.5 rounded-xl border border-white/8 bg-white/[0.025] px-3.5 py-2.5 text-xs sm:text-sm text-zinc-200"
+                    >
+                      <Icon className="w-4 h-4 text-sky-400 shrink-0 mt-0.5" />
+                      <span>{topic.label}</span>
+                    </li>
+                  );
+                })}
+              </ul>
+
+              <div className="flex flex-wrap items-center gap-3.5 pt-3">
+                <a
+                  href={`mailto:${PROFILE.email}`}
+                  className="inline-flex items-center gap-2.5 rounded-xl bg-gradient-to-r from-orange-400 via-amber-400 to-orange-500 px-6 py-3.5 text-sm font-semibold text-zinc-950 shadow-[0_0_28px_rgba(251,146,60,0.35)] hover:brightness-110 hover:-translate-y-0.5 transition-all"
+                >
+                  <Mail className="w-4 h-4" />
+                  <span>Get in Touch</span>
+                  <ArrowUpRight className="w-4 h-4" />
+                </a>
+
+                <button
+                  type="button"
+                  onClick={handleCopyEmail}
+                  aria-label="Copy email address to clipboard"
+                  className="inline-flex items-center gap-2 rounded-xl border border-sky-400/35 bg-sky-500/10 px-5 py-3.5 text-sm font-semibold text-sky-200 hover:bg-sky-500/20 hover:border-sky-400/60 hover:-translate-y-0.5 transition-all"
+                >
+                  {copied ? (
+                    <>
+                      <Check className="w-4 h-4 text-emerald-300" />
+                      <span>Email Copied</span>
+                    </>
+                  ) : (
+                    <>
+                      <Copy className="w-4 h-4 text-sky-300" />
+                      <span>Copy Email</span>
+                    </>
+                  )}
+                </button>
+              </div>
+            </div>
+
+            {/* Right Column: Verified Contact Details */}
+            <motion.div
+              initial={{ opacity: 0, y: 14 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, amount: 0.2 }}
+              transition={{ duration: 0.45, delay: 0.1 }}
+              className="lg:col-span-5 rounded-2xl border border-white/10 bg-[#09090d]/85 p-6 space-y-5"
             >
-              <div className="w-10 h-10 rounded-xl bg-pink-500/10 border border-pink-400/25 flex items-center justify-center text-pink-300 shrink-0">
-                <GitHubIcon className="w-5 h-5" />
+              <div className="border-b border-white/10 pb-4">
+                <p className="text-[11px] font-mono uppercase tracking-widest text-sky-400">
+                  Verified Contact Details
+                </p>
+                <h3 className="text-lg font-semibold text-white mt-1">{PROFILE.name}</h3>
+                <p className="text-xs text-zinc-400 mt-0.5">{PROFILE.positioning}</p>
               </div>
-              <div>
-                <p className="text-xs font-mono text-zinc-400">GitHub</p>
-                <p className="text-sm font-semibold text-white">@{PROFILE.githubHandle}</p>
-              </div>
-            </a>
 
-            <div className="flex items-center gap-3.5 rounded-2xl border border-white/10 bg-[#111118] p-4">
-              <div className="w-10 h-10 rounded-xl bg-pink-500/10 border border-pink-400/25 flex items-center justify-center text-pink-300 shrink-0">
-                <MapPin className="w-5 h-5" />
+              <div className="space-y-3">
+                <a
+                  href={`mailto:${PROFILE.email}`}
+                  className="flex items-center justify-between gap-3 rounded-xl border border-white/8 bg-white/[0.02] p-3.5 hover:border-orange-400/45 hover:bg-orange-500/[0.05] transition-all group"
+                >
+                  <div className="flex items-center gap-3 min-w-0">
+                    <span className="w-9 h-9 rounded-lg bg-orange-500/15 border border-orange-400/30 flex items-center justify-center text-orange-300 shrink-0">
+                      <Mail className="w-4 h-4" />
+                    </span>
+                    <div className="min-w-0">
+                      <p className="text-[11px] font-mono text-zinc-400">Email</p>
+                      <p className="text-xs sm:text-sm font-medium text-zinc-100 truncate">
+                        {PROFILE.email}
+                      </p>
+                    </div>
+                  </div>
+                  <ArrowUpRight className="w-4 h-4 text-zinc-500 group-hover:text-orange-300 shrink-0" />
+                </a>
+
+                <a
+                  href={PROFILE.githubUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="flex items-center justify-between gap-3 rounded-xl border border-white/8 bg-white/[0.02] p-3.5 hover:border-sky-400/45 hover:bg-sky-500/[0.05] transition-all group"
+                >
+                  <div className="flex items-center gap-3 min-w-0">
+                    <span className="w-9 h-9 rounded-lg bg-sky-500/15 border border-sky-400/30 flex items-center justify-center text-sky-300 shrink-0">
+                      <GitHubIcon className="w-4 h-4" />
+                    </span>
+                    <div className="min-w-0">
+                      <p className="text-[11px] font-mono text-zinc-400">GitHub</p>
+                      <p className="text-xs sm:text-sm font-medium text-zinc-100 truncate">
+                        github.com/{PROFILE.githubHandle}
+                      </p>
+                    </div>
+                  </div>
+                  <ArrowUpRight className="w-4 h-4 text-zinc-500 group-hover:text-sky-300 shrink-0" />
+                </a>
+
+                <a
+                  href={PROFILE.portfolioUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="flex items-center justify-between gap-3 rounded-xl border border-white/8 bg-white/[0.02] p-3.5 hover:border-pink-400/45 hover:bg-pink-500/[0.05] transition-all group"
+                >
+                  <div className="flex items-center gap-3 min-w-0">
+                    <span className="w-9 h-9 rounded-lg bg-pink-500/15 border border-pink-400/30 flex items-center justify-center text-pink-300 shrink-0">
+                      <Globe className="w-4 h-4" />
+                    </span>
+                    <div className="min-w-0">
+                      <p className="text-[11px] font-mono text-zinc-400">Portfolio</p>
+                      <p className="text-xs sm:text-sm font-medium text-zinc-100 truncate">
+                        esha-portfolio-orpin.vercel.app
+                      </p>
+                    </div>
+                  </div>
+                  <ArrowUpRight className="w-4 h-4 text-zinc-500 group-hover:text-pink-300 shrink-0" />
+                </a>
               </div>
-              <div>
-                <p className="text-xs font-mono text-zinc-400">Location</p>
-                <p className="text-sm font-semibold text-white">{PROFILE.location}</p>
+
+              <div className="pt-3 border-t border-white/10 flex flex-wrap items-center justify-between gap-3">
+                <span className="text-[11px] font-mono text-zinc-400">Verified Platforms</span>
+                <div className="flex items-center gap-2">
+                  <a
+                    href={PROFILE.githubUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label="GitHub Profile"
+                    className="w-9 h-9 rounded-lg border border-white/10 bg-white/[0.03] flex items-center justify-center text-zinc-300 hover:text-white hover:border-sky-400/50 hover:-translate-y-0.5 transition-all"
+                  >
+                    <GitHubIcon className="w-4 h-4" />
+                  </a>
+                  <a
+                    href={PROFILE.portfolioUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label="Vercel Portfolio Deployment"
+                    className="w-9 h-9 rounded-lg border border-white/10 bg-white/[0.03] flex items-center justify-center text-zinc-300 hover:text-white hover:border-orange-400/50 hover:-translate-y-0.5 transition-all"
+                  >
+                    <VercelIcon className="w-4 h-4" />
+                  </a>
+                  <a
+                    href="https://cyvnata.netlify.app"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label="Netlify Deployment (CYVNATA)"
+                    className="w-9 h-9 rounded-lg border border-white/10 bg-white/[0.03] flex items-center justify-center text-zinc-300 hover:text-[#00C7B7] hover:border-[#00C7B7]/50 hover:-translate-y-0.5 transition-all"
+                  >
+                    <NetlifyIcon className="w-4 h-4" />
+                  </a>
+                </div>
               </div>
-            </div>
+            </motion.div>
           </div>
-        </div>
-
-        <div className="lg:col-span-7">
-          <form
-            onSubmit={handleSubmit}
-            noValidate
-            className="rounded-2xl border border-white/10 bg-[#111118] p-6 sm:p-8 space-y-5 shadow-2xl"
-          >
-            {/* Honeypot field for spam bots */}
-            <div className="hidden" aria-hidden="true">
-              <label htmlFor="company">Company</label>
-              <input
-                id="company"
-                name="company"
-                type="text"
-                tabIndex={-1}
-                autoComplete="off"
-                value={company}
-                onChange={(e) => setCompany(e.target.value)}
-              />
-            </div>
-
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-              <div className="space-y-1.5">
-                <label htmlFor="contact-name" className="block text-xs font-medium text-zinc-300">
-                  Your Name
-                </label>
-                <input
-                  id="contact-name"
-                  name="name"
-                  type="text"
-                  required
-                  value={name}
-                  onChange={(e) => setName(e.target.value)}
-                  placeholder="e.g. Sara Khan"
-                  className="w-full rounded-xl border border-white/10 bg-[#09090d] px-4 py-2.5 text-sm text-white placeholder:text-zinc-600 focus:border-pink-400/60 focus:outline-none"
-                />
-              </div>
-
-              <div className="space-y-1.5">
-                <label htmlFor="contact-email" className="block text-xs font-medium text-zinc-300">
-                  Email Address
-                </label>
-                <input
-                  id="contact-email"
-                  name="email"
-                  type="email"
-                  required
-                  value={email}
-                  onChange={(e) => setEmail(e.target.value)}
-                  placeholder="you@example.com"
-                  className="w-full rounded-xl border border-white/10 bg-[#09090d] px-4 py-2.5 text-sm text-white placeholder:text-zinc-600 focus:border-pink-400/60 focus:outline-none"
-                />
-              </div>
-            </div>
-
-            <div className="space-y-1.5">
-              <label htmlFor="contact-subject" className="block text-xs font-medium text-zinc-300">
-                Subject
-              </label>
-              <input
-                id="contact-subject"
-                name="subject"
-                type="text"
-                required
-                value={subject}
-                onChange={(e) => setSubject(e.target.value)}
-                placeholder="Project collaboration, feedback, or opportunity"
-                className="w-full rounded-xl border border-white/10 bg-[#09090d] px-4 py-2.5 text-sm text-white placeholder:text-zinc-600 focus:border-pink-400/60 focus:outline-none"
-              />
-            </div>
-
-            <div className="space-y-1.5">
-              <label htmlFor="contact-message" className="block text-xs font-medium text-zinc-300">
-                Message
-              </label>
-              <textarea
-                id="contact-message"
-                name="message"
-                rows={4}
-                required
-                value={message}
-                onChange={(e) => setMessage(e.target.value)}
-                placeholder="Write your message here..."
-                className="w-full rounded-xl border border-white/10 bg-[#09090d] px-4 py-2.5 text-sm text-white placeholder:text-zinc-600 focus:border-pink-400/60 focus:outline-none resize-y"
-              />
-            </div>
-
-            {status && (
-              <div
-                role="status"
-                aria-live="polite"
-                className={`flex items-start gap-2.5 rounded-xl border px-4 py-3 text-xs ${
-                  status.type === "success"
-                    ? "border-emerald-500/30 bg-emerald-500/10 text-emerald-200"
-                    : "border-rose-500/30 bg-rose-500/10 text-rose-200"
-                }`}
-              >
-                {status.type === "success" ? (
-                  <CheckCircle2 className="w-4 h-4 shrink-0 mt-0.5" />
-                ) : (
-                  <AlertCircle className="w-4 h-4 shrink-0 mt-0.5" />
-                )}
-                <span>{status.text}</span>
-              </div>
-            )}
-
-            <button
-              type="submit"
-              disabled={submitting}
-              className="w-full sm:w-auto inline-flex items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-pink-400 to-rose-400 px-6 py-3 text-sm font-semibold text-zinc-950 hover:brightness-110 disabled:opacity-60 transition-all"
-            >
-              <Send className="w-4 h-4" />
-              <span>{submitting ? "Sending..." : "Send Message"}</span>
-            </button>
-          </form>
-        </div>
+        </motion.div>
       </div>
     </section>
   );
