@@ -15,7 +15,7 @@ import {
   Lightbulb,
   Handshake,
 } from "lucide-react";
-import { GitHubIcon, VercelIcon, NetlifyIcon } from "@/components/Icons";
+import { GitHubIcon, LinkedInIcon, VercelIcon, NetlifyIcon } from "@/components/Icons";
 import { PROFILE } from "@/data/portfolio";
 
 const COLLABORATION_TOPICS = [
@@ -218,6 +218,15 @@ export function ContactSection() {
                     className="w-9 h-9 rounded-lg border border-white/10 bg-white/[0.03] flex items-center justify-center text-zinc-300 hover:text-white hover:border-sky-400/50 hover:-translate-y-0.5 transition-all"
                   >
                     <GitHubIcon className="w-4 h-4" />
+                  </a>
+                  <a
+                    href={PROFILE.linkedinUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label="LinkedIn Profile"
+                    className="w-9 h-9 rounded-lg border border-white/10 bg-white/[0.03] flex items-center justify-center text-zinc-300 hover:text-[#0A66C2] hover:border-[#0A66C2]/50 hover:-translate-y-0.5 transition-all"
+                  >
+                    <LinkedInIcon className="w-4 h-4" />
                   </a>
                   <a
                     href={PROFILE.portfolioUrl}

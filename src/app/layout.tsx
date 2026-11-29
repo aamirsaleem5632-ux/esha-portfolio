@@ -72,7 +72,7 @@ export default function RootLayout({
     description: PROFILE.intro,
     email: `mailto:${PROFILE.email}`,
     url: siteUrl,
-    sameAs: [PROFILE.githubUrl],
+    sameAs: [PROFILE.githubUrl, PROFILE.linkedinUrl],
     address: {
       "@type": "PostalAddress",
       addressCountry: "PK",

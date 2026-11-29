@@ -40,6 +40,7 @@ export const PROFILE = {
     "Hi, I'm Esha Amir Choudhary. I'm an aspiring AI developer exploring the world of AI-powered applications, modern web development, and intelligent tools. I enjoy turning ideas into practical digital experiences using AI-assisted development and continuously improving my technical skills through hands-on projects.",
   githubUrl: "https://github.com/aamirsaleem5632-ux",
   githubHandle: "aamirsaleem5632-ux",
+  linkedinUrl: "https://www.linkedin.com/in/aamir-saleem-1b8793436/",
 };
 
 export const VERCEL_DEPLOYMENTS = [
