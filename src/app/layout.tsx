@@ -1,12 +1,28 @@
 import type { Metadata } from "next";
-import { Plus_Jakarta_Sans, JetBrains_Mono } from "next/font/google";
+import { Plus_Jakarta_Sans, JetBrains_Mono, Cormorant_Garamond, Caveat } from "next/font/google";
 import { Providers } from "@/components/Providers";
+import { MouseEffects } from "@/components/MouseEffects";
 import { PROFILE } from "@/data/portfolio";
 import "./globals.css";
 
 const jakarta = Plus_Jakarta_Sans({
   subsets: ["latin"],
   variable: "--font-jakarta",
+  display: "swap",
+});
+
+const cormorant = Cormorant_Garamond({
+  subsets: ["latin"],
+  weight: ["400", "500", "600", "700"],
+  style: ["normal", "italic"],
+  variable: "--font-cormorant",
+  display: "swap",
+});
+
+const caveat = Caveat({
+  subsets: ["latin"],
+  weight: ["500", "600"],
+  variable: "--font-caveat",
   display: "swap",
 });
 
@@ -80,13 +96,19 @@ export default function RootLayout({
   };
 
   return (
-    <html lang="en" className={`${jakarta.variable} ${jetbrainsMono.variable} dark`}>
-      <body className="min-h-screen bg-[#09090d] text-[#f4f4f7] antialiased flex flex-col">
+    <html
+      lang="en"
+      className={`${jakarta.variable} ${cormorant.variable} ${caveat.variable} ${jetbrainsMono.variable}`}
+    >
+      <body className="min-h-screen bg-[#faf6ee] text-[#1a281e] antialiased flex flex-col">
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(personJsonLd) }}
         />
-        <Providers>{children}</Providers>
+        <Providers>
+          <MouseEffects />
+          {children}
+        </Providers>
       </body>
     </html>
   );

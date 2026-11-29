@@ -1,4 +1,4 @@
-export type ProjectCategory = "Full-Stack & AI" | "Web Applications" | "Learning Lab";
+﻿export type ProjectCategory = "Full-Stack & AI" | "Web Applications" | "Learning Lab";
 
 export type ProjectStatus =
   | "Completed & Live"
@@ -27,6 +27,7 @@ export interface ProjectItem {
   testingAndDeployment: string;
   myContribution: string;
   gradient: string;
+  image?: string;
 }
 
 export const PROFILE = {
@@ -155,6 +156,7 @@ export const PROJECTS: ProjectItem[] = [
     myContribution:
       "Designed the concept, guided feature implementation with AI-assisted workflows, tested multi-role flows, and verified production deployments.",
     gradient: "from-pink-500/20 via-rose-500/10 to-zinc-900",
+    image: "/projects/stateera.png",
   },
   {
     slug: "threatguard-ai",
@@ -170,7 +172,7 @@ export const PROJECTS: ProjectItem[] = [
     summary:
       "A multi-page cybersecurity and SOC operations platform showcasing 12 security domains, interactive threat intelligence views, and multi-language support.",
     problem:
-      "Presenting complex cybersecurity domains—from Threat Intelligence and SOC Operations to AI Agent Security—in a unified, approachable interface.",
+      "Presenting complex cybersecurity domainsâ€”from Threat Intelligence and SOC Operations to AI Agent Securityâ€”in a unified, approachable interface.",
     whatILearned: [
       "Organizing a large multi-route Next.js application with shared AppShell navigation.",
       "Handling responsive navigation patterns across desktop (1280px) and mobile (375px) viewports.",
@@ -190,6 +192,7 @@ export const PROJECTS: ProjectItem[] = [
     myContribution:
       "Collaborated on architecture, UI implementation, responsive debugging, and live Vercel deployment verification.",
     gradient: "from-fuchsia-500/20 via-purple-500/10 to-zinc-900",
+    image: "/projects/threatguard-ai.png",
   },
   {
     slug: "optifinance",
@@ -225,6 +228,7 @@ export const PROJECTS: ProjectItem[] = [
     myContribution:
       "Directed UI/UX design, tested light/dark themes and chart states, and verified production deployment.",
     gradient: "from-amber-400/20 via-pink-500/10 to-zinc-900",
+    image: "/projects/optifinance.png",
   },
   {
     slug: "draftroom",
@@ -259,6 +263,7 @@ export const PROJECTS: ProjectItem[] = [
     myContribution:
       "Built and tested the template dashboard, drafting forms, and Vercel deployment.",
     gradient: "from-pink-400/20 via-indigo-500/10 to-zinc-900",
+    image: "/projects/draftroom.png",
   },
   {
     slug: "campuscare",
@@ -293,6 +298,7 @@ export const PROJECTS: ProjectItem[] = [
     myContribution:
       "Implemented the complaint submission/tracking flows and verified live deployment.",
     gradient: "from-emerald-400/20 via-pink-500/10 to-zinc-900",
+    image: "/projects/campuscare.png",
   },
   {
     slug: "safargo",
@@ -327,6 +333,7 @@ export const PROJECTS: ProjectItem[] = [
     myContribution:
       "Authored the project spec, guided implementation with Claude Code, and verified live Netlify deployment.",
     gradient: "from-amber-500/20 via-rose-500/10 to-zinc-900",
+    image: "/projects/safargo.png",
   },
   {
     slug: "kabab-and-crispy",
@@ -361,6 +368,7 @@ export const PROJECTS: ProjectItem[] = [
     myContribution:
       "Designed the MVP flow, implemented menu/cart interactions, and fixed mobile header polish.",
     gradient: "from-orange-500/20 via-pink-500/10 to-zinc-900",
+    image: "/projects/kabab-and-crispy.png",
   },
   {
     slug: "cyvnata",
@@ -395,6 +403,7 @@ export const PROJECTS: ProjectItem[] = [
     myContribution:
       "Created the AGENT.md spec, oversaw UI implementation, and resolved responsive CSS issues.",
     gradient: "from-lime-400/15 via-emerald-500/10 to-zinc-900",
+    image: "/projects/cyvnata.png",
   },
   {
     slug: "crave-food-delivery",
@@ -428,6 +437,7 @@ export const PROJECTS: ProjectItem[] = [
     myContribution:
       "Built the storefront, tested checkout validation, and pushed responsive fixes.",
     gradient: "from-red-500/20 via-pink-500/10 to-zinc-900",
+    image: "/projects/crave-food-delivery.png",
   },
   {
     slug: "bitedash",
@@ -460,6 +470,7 @@ export const PROJECTS: ProjectItem[] = [
     myContribution:
       "Built and verified the ordering flow and live Netlify deployment.",
     gradient: "from-rose-500/20 via-orange-500/10 to-zinc-900",
+    image: "/projects/bitedash.png",
   },
   {
     slug: "personal-expense-tracker",
@@ -493,6 +504,7 @@ export const PROJECTS: ProjectItem[] = [
     myContribution:
       "Implemented expense CRUD interactions and verified live deployment.",
     gradient: "from-pink-500/20 via-violet-500/10 to-zinc-900",
+    image: "/projects/personal-expense-tracker.png",
   },
   // Learning Lab / Prototypes & Concepts
   {
@@ -656,3 +668,4 @@ export const EDUCATION = [
     note: "Foundational academic studies completed prior to focusing on AI-assisted software development and web engineering.",
   },
 ];
+

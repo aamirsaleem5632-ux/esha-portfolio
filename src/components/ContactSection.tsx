@@ -1,239 +1,192 @@
 "use client";
 
-import { useState } from "react";
+import { useState, type MouseEvent } from "react";
 import { motion } from "framer-motion";
-import {
-  Mail,
-  Copy,
-  Check,
-  ArrowUpRight,
-  Globe,
-  Sparkles,
-  Bot,
-  Code2,
-  BookOpen,
-  Lightbulb,
-  Handshake,
-} from "lucide-react";
-import { GitHubIcon, LinkedInIcon, VercelIcon, NetlifyIcon } from "@/components/Icons";
+import { Mail, Copy, Check, ArrowRight, Globe, Sparkles } from "lucide-react";
+import { GitHubIcon, LinkedInIcon } from "@/components/Icons";
 import { PROFILE } from "@/data/portfolio";
-
-const COLLABORATION_TOPICS = [
-  { icon: Bot, label: "AI and AI Agent projects" },
-  { icon: Code2, label: "Web development collaborations" },
-  { icon: Sparkles, label: "Vibe Coding and AI-assisted development" },
-  { icon: BookOpen, label: "Learning and knowledge-sharing opportunities" },
-  { icon: Lightbulb, label: "Technical discussions and creative project ideas" },
-];
 
 export function ContactSection() {
   const [copied, setCopied] = useState(false);
+  const [touchMessage, setTouchMessage] = useState<string | null>(null);
+  const [spot, setSpot] = useState({ x: 50, y: 50 });
+
+  const handleMove = (e: MouseEvent<HTMLElement>) => {
+    const rect = e.currentTarget.getBoundingClientRect();
+    setSpot({
+      x: ((e.clientX - rect.left) / rect.width) * 100,
+      y: ((e.clientY - rect.top) / rect.height) * 100,
+    });
+  };
 
   const handleCopyEmail = async () => {
     try {
       await navigator.clipboard.writeText(PROFILE.email);
       setCopied(true);
-      window.setTimeout(() => setCopied(false), 2400);
+      window.setTimeout(() => setCopied(false), 2600);
     } catch {
       setCopied(false);
     }
   };
 
+  const handleGetInTouch = async () => {
+    try {
+      await navigator.clipboard.writeText(PROFILE.email);
+      setTouchMessage(`Opening mail app — ${PROFILE.email} is also copied to your clipboard.`);
+    } catch {
+      setTouchMessage(`Opening mail app for ${PROFILE.email}.`);
+    }
+    window.location.href = `mailto:${PROFILE.email}`;
+  };
+
   return (
     <section
       id="contact"
-      className="py-20 sm:py-24 border-t border-white/10 bg-[#09090d]"
+      onMouseMove={handleMove}
+      className="relative py-20 sm:py-24 bg-[#35412d] text-[#faf6ee] overflow-hidden"
     >
-      <div className="max-w-6xl mx-auto px-5 sm:px-8">
+      {/* Subtle cursor-following champagne-gold glow */}
+      <div
+        aria-hidden="true"
+        style={{
+          background: `radial-gradient(500px circle at ${spot.x}% ${spot.y}%, rgba(197, 165, 106, 0.16), transparent 70%)`,
+        }}
+        className="pointer-events-none absolute inset-0 transition-opacity duration-300"
+      />
+
+      <div className="relative z-10 max-w-6xl mx-auto px-5 sm:px-8">
         <motion.div
-          initial={{ opacity: 0, y: 14 }}
+          initial={{ opacity: 0, y: 16 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, amount: 0.15 }}
-          transition={{ duration: 0.4 }}
-          className="rounded-2xl border border-white/10 bg-[#111118] p-7 sm:p-10"
+          transition={{ duration: 0.45 }}
+          className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center"
         >
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
-            {/* Left Column: Closing Headline, Supporting Copy & Get in Touch CTA */}
-            <div className="lg:col-span-7 space-y-5">
-              <div className="inline-flex items-center gap-2 rounded-full border border-pink-400/25 bg-pink-500/10 px-3.5 py-1.5 text-xs font-mono text-pink-200">
-                <Handshake className="w-3.5 h-3.5 text-pink-300" />
-                <span>Connect &amp; Collaborate</span>
-              </div>
-
-              <h2 className="text-3xl sm:text-4xl font-bold tracking-tight text-white leading-[1.15]">
-                Let&apos;s Build Something Meaningful Together.
-              </h2>
-
-              <p className="text-sm sm:text-base text-zinc-300 leading-relaxed max-w-2xl">
-                I&apos;m always interested in exploring new ideas, building intelligent digital
-                experiences, learning new technologies, and connecting with people who share a
-                passion for innovation.
-              </p>
-
-              <ul className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 pt-1">
-                {COLLABORATION_TOPICS.map((topic) => {
-                  const Icon = topic.icon;
-                  return (
-                    <li
-                      key={topic.label}
-                      className="flex items-start gap-2.5 rounded-xl border border-white/8 bg-white/[0.02] px-3.5 py-2.5 text-xs sm:text-sm text-zinc-200"
-                    >
-                      <Icon className="w-4 h-4 text-pink-300 shrink-0 mt-0.5" />
-                      <span>{topic.label}</span>
-                    </li>
-                  );
-                })}
-              </ul>
-
-              <div className="flex flex-wrap items-center gap-3 pt-2">
-                <a
-                  href={`mailto:${PROFILE.email}`}
-                  className="inline-flex items-center gap-2 rounded-xl bg-pink-400 px-6 py-3 text-sm font-semibold text-zinc-950 hover:bg-pink-300 transition-colors"
-                >
-                  <Mail className="w-4 h-4" />
-                  <span>Get in Touch</span>
-                  <ArrowUpRight className="w-4 h-4" />
-                </a>
-
-                <button
-                  type="button"
-                  onClick={handleCopyEmail}
-                  aria-label="Copy email address to clipboard"
-                  className="inline-flex items-center gap-2 rounded-xl border border-white/15 bg-white/[0.03] px-5 py-3 text-sm font-semibold text-zinc-100 hover:border-pink-400/45 transition-colors"
-                >
-                  {copied ? (
-                    <>
-                      <Check className="w-4 h-4 text-emerald-300" />
-                      <span>Email Copied</span>
-                    </>
-                  ) : (
-                    <>
-                      <Copy className="w-4 h-4 text-pink-300" />
-                      <span>Copy Email</span>
-                    </>
-                  )}
-                </button>
-              </div>
+          <div className="lg:col-span-7 space-y-5">
+            <div className="inline-flex items-center gap-2 rounded-full border border-[#c5a56a]/50 bg-[#faf6ee]/10 px-4 py-1.5 text-xs font-mono text-[#dfd0ae]">
+              <Sparkles className="w-3.5 h-3.5 text-[#c5a56a]" />
+              <span>Let&apos;s Connect</span>
             </div>
 
-            {/* Right Column: Verified Contact Details */}
-            <motion.div
-              initial={{ opacity: 0, y: 14 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, amount: 0.2 }}
-              transition={{ duration: 0.45, delay: 0.1 }}
-              className="lg:col-span-5 rounded-2xl border border-white/10 bg-[#09090d]/85 p-6 space-y-5"
-            >
-              <div className="border-b border-white/10 pb-4">
-                <p className="text-[11px] font-mono uppercase tracking-widest text-sky-400">
-                  Verified Contact Details
-                </p>
-                <h3 className="text-lg font-semibold text-white mt-1">{PROFILE.name}</h3>
-                <p className="text-xs text-zinc-400 mt-0.5">{PROFILE.positioning}</p>
-              </div>
+            <h2 className="font-editorial text-4xl sm:text-5xl font-semibold tracking-tight text-[#faf6ee] leading-[1.1]">
+              Let&apos;s Build Something Meaningful Together.
+            </h2>
 
-              <div className="space-y-3">
-                <a
-                  href={`mailto:${PROFILE.email}`}
-                  className="flex items-center justify-between gap-3 rounded-xl border border-white/8 bg-white/[0.02] p-3.5 hover:border-orange-400/45 hover:bg-orange-500/[0.05] transition-all group"
-                >
-                  <div className="flex items-center gap-3 min-w-0">
-                    <span className="w-9 h-9 rounded-lg bg-orange-500/15 border border-orange-400/30 flex items-center justify-center text-orange-300 shrink-0">
-                      <Mail className="w-4 h-4" />
-                    </span>
-                    <div className="min-w-0">
-                      <p className="text-[11px] font-mono text-zinc-400">Email</p>
-                      <p className="text-xs sm:text-sm font-medium text-zinc-100 truncate">
-                        {PROFILE.email}
-                      </p>
-                    </div>
-                  </div>
-                  <ArrowUpRight className="w-4 h-4 text-zinc-500 group-hover:text-orange-300 shrink-0" />
-                </a>
+            <p className="text-sm sm:text-base text-[#dde4d7] leading-relaxed max-w-2xl">
+              I&apos;m always interested in exploring AI and AI Agent projects, web development
+              collaborations, Vibe Coding discussions, and learning opportunities with builders,
+              instructors, and teams.
+            </p>
 
-                <a
-                  href={PROFILE.githubUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="flex items-center justify-between gap-3 rounded-xl border border-white/8 bg-white/[0.02] p-3.5 hover:border-sky-400/45 hover:bg-sky-500/[0.05] transition-all group"
-                >
-                  <div className="flex items-center gap-3 min-w-0">
-                    <span className="w-9 h-9 rounded-lg bg-sky-500/15 border border-sky-400/30 flex items-center justify-center text-sky-300 shrink-0">
-                      <GitHubIcon className="w-4 h-4" />
-                    </span>
-                    <div className="min-w-0">
-                      <p className="text-[11px] font-mono text-zinc-400">GitHub</p>
-                      <p className="text-xs sm:text-sm font-medium text-zinc-100 truncate">
-                        github.com/{PROFILE.githubHandle}
-                      </p>
-                    </div>
-                  </div>
-                  <ArrowUpRight className="w-4 h-4 text-zinc-500 group-hover:text-sky-300 shrink-0" />
-                </a>
+            <div className="flex flex-wrap items-center gap-3.5 pt-2">
+              <button
+                type="button"
+                onClick={handleGetInTouch}
+                className="group inline-flex items-center gap-2.5 rounded-full bg-[#faf6ee] px-7 py-3.5 text-sm font-semibold text-[#1a281e] shadow-md hover:bg-[#dfd0ae] hover:-translate-y-0.5 transition-all"
+              >
+                <Mail className="w-4 h-4 text-[#4a5840]" />
+                <span>Get in Touch</span>
+                <ArrowRight className="w-4 h-4 text-[#4a5840] transition-transform duration-300 group-hover:translate-x-1" />
+              </button>
 
-                <a
-                  href={PROFILE.portfolioUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="flex items-center justify-between gap-3 rounded-xl border border-white/8 bg-white/[0.02] p-3.5 hover:border-pink-400/45 hover:bg-pink-500/[0.05] transition-all group"
-                >
-                  <div className="flex items-center gap-3 min-w-0">
-                    <span className="w-9 h-9 rounded-lg bg-pink-500/15 border border-pink-400/30 flex items-center justify-center text-pink-300 shrink-0">
-                      <Globe className="w-4 h-4" />
-                    </span>
-                    <div className="min-w-0">
-                      <p className="text-[11px] font-mono text-zinc-400">Portfolio</p>
-                      <p className="text-xs sm:text-sm font-medium text-zinc-100 truncate">
-                        esha-portfolio-orpin.vercel.app
-                      </p>
-                    </div>
-                  </div>
-                  <ArrowUpRight className="w-4 h-4 text-zinc-500 group-hover:text-pink-300 shrink-0" />
-                </a>
-              </div>
+              <button
+                type="button"
+                onClick={handleCopyEmail}
+                aria-label="Copy email address"
+                className="inline-flex items-center gap-2 rounded-full border border-[#c5a56a]/65 bg-transparent px-6 py-3.5 text-sm font-medium text-[#faf6ee] hover:bg-[#faf6ee]/10 hover:-translate-y-0.5 transition-all"
+              >
+                {copied ? (
+                  <>
+                    <Check className="w-4 h-4 text-[#dfd0ae]" />
+                    <span>Email Copied</span>
+                  </>
+                ) : (
+                  <>
+                    <Copy className="w-4 h-4 text-[#dfd0ae]" />
+                    <span>Copy Email</span>
+                  </>
+                )}
+              </button>
+            </div>
 
-              <div className="pt-3 border-t border-white/10 flex flex-wrap items-center justify-between gap-3">
-                <span className="text-[11px] font-mono text-zinc-400">Verified Platforms</span>
-                <div className="flex items-center gap-2">
-                  <a
-                    href={PROFILE.githubUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    aria-label="GitHub Profile"
-                    className="w-9 h-9 rounded-lg border border-white/10 bg-white/[0.03] flex items-center justify-center text-zinc-300 hover:text-white hover:border-sky-400/50 hover:-translate-y-0.5 transition-all"
-                  >
-                    <GitHubIcon className="w-4 h-4" />
-                  </a>
-                  <a
-                    href={PROFILE.linkedinUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    aria-label="LinkedIn Profile"
-                    className="w-9 h-9 rounded-lg border border-white/10 bg-white/[0.03] flex items-center justify-center text-zinc-300 hover:text-[#0A66C2] hover:border-[#0A66C2]/50 hover:-translate-y-0.5 transition-all"
-                  >
-                    <LinkedInIcon className="w-4 h-4" />
-                  </a>
-                  <a
-                    href={PROFILE.portfolioUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    aria-label="Vercel Portfolio Deployment"
-                    className="w-9 h-9 rounded-lg border border-white/10 bg-white/[0.03] flex items-center justify-center text-zinc-300 hover:text-white hover:border-orange-400/50 hover:-translate-y-0.5 transition-all"
-                  >
-                    <VercelIcon className="w-4 h-4" />
-                  </a>
-                  <a
-                    href="https://cyvnata.netlify.app"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    aria-label="Netlify Deployment (CYVNATA)"
-                    className="w-9 h-9 rounded-lg border border-white/10 bg-white/[0.03] flex items-center justify-center text-zinc-300 hover:text-[#00C7B7] hover:border-[#00C7B7]/50 hover:-translate-y-0.5 transition-all"
-                  >
-                    <NetlifyIcon className="w-4 h-4" />
-                  </a>
+            {touchMessage && (
+              <p role="status" aria-live="polite" className="text-xs font-mono text-[#dfd0ae]">
+                {touchMessage}
+              </p>
+            )}
+          </div>
+
+          {/* Verified Contact Details Card */}
+          <div className="lg:col-span-5 rounded-2xl border border-[#c5a56a]/45 bg-[#283322]/90 p-6 space-y-4">
+            <div className="border-b border-[#c5a56a]/25 pb-3.5">
+              <p className="text-[11px] font-mono uppercase tracking-widest text-[#dfd0ae]">
+                Direct Contact
+              </p>
+              <h3 className="font-editorial text-2xl font-semibold text-[#faf6ee] mt-1">
+                {PROFILE.name}
+              </h3>
+              <p className="text-xs text-[#dde4d7]/85 mt-0.5">{PROFILE.positioning}</p>
+            </div>
+
+            <div className="space-y-2.5">
+              <a
+                href={`mailto:${PROFILE.email}`}
+                className="group flex items-center justify-between gap-3 rounded-xl border border-[#c5a56a]/25 bg-[#faf6ee]/5 p-3.5 hover:border-[#c5a56a]/70 hover:bg-[#faf6ee]/10 transition-all"
+              >
+                <div className="flex items-center gap-3 min-w-0">
+                  <Mail className="w-4 h-4 text-[#dfd0ae] shrink-0" />
+                  <span className="text-xs sm:text-sm text-[#faf6ee] truncate">
+                    {PROFILE.email}
+                  </span>
                 </div>
-              </div>
-            </motion.div>
+                <ArrowRight className="w-3.5 h-3.5 text-[#dfd0ae] transition-transform duration-200 group-hover:translate-x-1 shrink-0" />
+              </a>
+
+              <a
+                href={PROFILE.githubUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="group flex items-center justify-between gap-3 rounded-xl border border-[#c5a56a]/25 bg-[#faf6ee]/5 p-3.5 hover:border-[#c5a56a]/70 hover:bg-[#faf6ee]/10 transition-all"
+              >
+                <div className="flex items-center gap-3 min-w-0">
+                  <GitHubIcon className="w-4 h-4 text-[#dfd0ae] shrink-0" />
+                  <span className="text-xs sm:text-sm text-[#faf6ee] truncate">
+                    github.com/{PROFILE.githubHandle}
+                  </span>
+                </div>
+                <ArrowRight className="w-3.5 h-3.5 text-[#dfd0ae] transition-transform duration-200 group-hover:translate-x-1 shrink-0" />
+              </a>
+
+              <a
+                href={PROFILE.linkedinUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="group flex items-center justify-between gap-3 rounded-xl border border-[#c5a56a]/25 bg-[#faf6ee]/5 p-3.5 hover:border-[#c5a56a]/70 hover:bg-[#faf6ee]/10 transition-all"
+              >
+                <div className="flex items-center gap-3 min-w-0">
+                  <LinkedInIcon className="w-4 h-4 text-[#dfd0ae] shrink-0" />
+                  <span className="text-xs sm:text-sm text-[#faf6ee] truncate">
+                    LinkedIn Profile
+                  </span>
+                </div>
+                <ArrowRight className="w-3.5 h-3.5 text-[#dfd0ae] transition-transform duration-200 group-hover:translate-x-1 shrink-0" />
+              </a>
+
+              <a
+                href={PROFILE.portfolioUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="group flex items-center justify-between gap-3 rounded-xl border border-[#c5a56a]/25 bg-[#faf6ee]/5 p-3.5 hover:border-[#c5a56a]/70 hover:bg-[#faf6ee]/10 transition-all"
+              >
+                <div className="flex items-center gap-3 min-w-0">
+                  <Globe className="w-4 h-4 text-[#dfd0ae] shrink-0" />
+                  <span className="text-xs sm:text-sm text-[#faf6ee] truncate">
+                    esha-portfolio-orpin.vercel.app
+                  </span>
+                </div>
+                <ArrowRight className="w-3.5 h-3.5 text-[#dfd0ae] transition-transform duration-200 group-hover:translate-x-1 shrink-0" />
+              </a>
+            </div>
           </div>
         </motion.div>
       </div>
