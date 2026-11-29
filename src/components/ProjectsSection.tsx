@@ -132,21 +132,34 @@ function FeaturedProjectCard({ project, index }: { project: ProjectItem; index: 
 }
 
 export function ProjectsSection() {
+  const [showAll, setShowAll] = useState(false);
   const featuredProjects = PROJECTS.filter((p) => FEATURED_SLUGS.includes(p.slug));
   const moreLiveApps = PROJECTS.filter((p) => !FEATURED_SLUGS.includes(p.slug) && p.liveUrl);
   const prototypes = PROJECTS.filter((p) => !p.liveUrl);
 
   return (
     <section id="projects" className="py-20 sm:py-24 border-t border-[#c5a56a]/30 bg-[#f2ece1]/60">
-      <div className="max-w-6xl mx-auto px-5 sm:px-8 space-y-16">
-        <div className="max-w-2xl space-y-2">
-          <p className="font-script-accent text-2xl text-[#4a5840]">Selected Works</p>
-          <h2 className="font-editorial text-4xl sm:text-5xl font-semibold tracking-tight text-[#1a281e]">
-            Featured Projects &amp; Live Builds
-          </h2>
-          <p className="text-sm sm:text-base text-[#3f5043]">
-            Six live applications built with Next.js, React, TypeScript, and AI-assisted workflows.
-          </p>
+      <div className="max-w-6xl mx-auto px-5 sm:px-8 space-y-14">
+        <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-6">
+          <div className="max-w-2xl space-y-2">
+            <p className="font-script-accent text-2xl text-[#4a5840]">Selected Works</p>
+            <h2 className="font-editorial text-4xl sm:text-5xl font-semibold tracking-tight text-[#1a281e]">
+              Featured Projects &amp; Live Builds
+            </h2>
+            <p className="text-sm sm:text-base text-[#3f5043]">
+              Six live applications built with Next.js, React, TypeScript, and AI-assisted workflows.
+            </p>
+          </div>
+
+          <button
+            type="button"
+            onClick={() => setShowAll((prev) => !prev)}
+            aria-expanded={showAll}
+            className="self-start sm:self-auto inline-flex items-center gap-2 rounded-full border border-[#c5a56a]/65 bg-[#faf6ee] px-5 py-2.5 text-xs font-semibold text-[#1a281e] hover:bg-[#4a5840] hover:text-[#faf6ee] hover:border-[#4a5840] transition-colors shrink-0"
+          >
+            <span>{showAll ? "Show Less" : "View All"}</span>
+            <ArrowRight className={`w-3.5 h-3.5 transition-transform duration-200 ${showAll ? "rotate-90" : ""}`} />
+          </button>
         </div>
 
         {/* 6 Featured Projects with Real Screenshots */}
@@ -156,8 +169,9 @@ export function ProjectsSection() {
           ))}
         </div>
 
-        {/* Clean Directory of Additional Live Web Apps & Prototypes */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 pt-6 border-t border-[#c5a56a]/30">
+        {/* Clean Directory of Additional Live Web Apps & Prototypes (shown on View All) */}
+        {showAll && (
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 pt-6 border-t border-[#c5a56a]/30">
           <div className="lg:col-span-7 space-y-4">
             <h3 className="font-editorial text-2xl font-semibold text-[#1a281e]">
               Additional Live Web Applications
@@ -242,7 +256,8 @@ export function ProjectsSection() {
               ))}
             </div>
           </div>
-        </div>
+          </div>
+        )}
       </div>
     </section>
   );
